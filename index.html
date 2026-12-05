@@ -1607,7 +1607,7 @@ header{background:#fff!important;border-bottom:1px solid var(--border)!important
     </div>
     <div class="cart-foot">
       <div class="cart-total-row">
-        <span class="cart-total-label">Total</span>
+        <span class="cart-total-label">Subtotal <small style="font-weight:400;color:#999">(+ ₹320 delivery)</small></span>
         <span class="cart-total-amt" id="cartTotal">&#8377;0</span>
       </div>
       <button class="cart-checkout-btn" id="cartCheckoutBtn" onclick="openCheckout()" disabled>
@@ -2830,7 +2830,7 @@ window.addEventListener('DOMContentLoaded', ()=>{
 /* ── CART ─────────────────────────────────────────────── */
 const UPI_ID = 'bhullarsam162@okicici';
 const RAZORPAY_KEY = 'rzp_live_TG1vlIdlgkv6Kq';
-const SHIPPING = { india: 0, international: 0 };
+const SHIPPING = { india: 320, international: 320 };
 let _shippingZone = 'india';
 function setShippingZone(zone){ _shippingZone = zone; }
 
@@ -2960,10 +2960,10 @@ function renderCoSummary(){
   const total = Math.max(0, subtotal + shipping - discount);
   el.innerHTML = cart.map(x=>`
     <div class="co-sum-row">
-      <span>${escHtml(x.name)}${x.size?' ('+escHtml(x.size)+')':''}${x.color?' · '+escHtml(x.color):''} &times; ${x.qty}</span>
+      <span>${escHtml(displayName(x))}${x.size?' ('+escHtml(x.size)+')':''}${x.color?' · '+escHtml(x.color):''} &times; ${x.qty}</span>
       <span>&#8377;${(x.price*x.qty).toLocaleString('en-IN')}</span>
     </div>`).join('')+
-    ``+
+    `<div class="co-sum-row"><span><i class="fas fa-truck"></i> Delivery (India)</span><span>&#8377;${shipping.toLocaleString('en-IN')}</span></div>`+
     (discount>0?`<div class="co-sum-row" style="color:#15803d"><span><i class="fas fa-tag"></i> Coupon (${escHtml(_appliedCoupon.code)})</span><span style="color:#15803d">- &#8377;${discount.toLocaleString('en-IN')}</span></div>`:'')+`
     <div class="co-sum-row" style="font-weight:700;font-size:.95rem;border-top:1px solid var(--border);padding-top:8px;margin-top:4px">
       <span>Total Payable</span>
@@ -3036,7 +3036,7 @@ function selectPayMethod(m){
 async function copyUpiId(){try{await navigator.clipboard.writeText(UPI_ID);showToastMsg('UPI ID copied');}catch(e){prompt('UPI ID:',UPI_ID);}}
 function cartWaText(extra){
   const lines=cart.map(x=>`• ${niceName(x.name)} × ${x.qty} = ₹${(x.price*x.qty).toLocaleString('en-IN')}`);
-  return `Hi OG Accessories 47! I want to order:\n\n${lines.join('\n')}\n\nTotal: ₹${orderAmount().toLocaleString('en-IN')}`+(extra?'\n\n'+extra:'');
+  return `Hi OG Accessories 47! I want to order:\n\n${lines.join('\n')}\n\nDelivery: ₹${(SHIPPING[_shippingZone]||0).toLocaleString('en-IN')}\nTotal: ₹${orderAmount().toLocaleString('en-IN')}`+(extra?'\n\n'+extra:'');
 }
 function orderCartOnWhatsApp(){
   if(!cart.length) return;
