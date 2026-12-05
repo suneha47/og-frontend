@@ -1538,7 +1538,7 @@ function renderOrders(){
       </td>
       <td><div class="order-items-preview" title="${escO(itemsSummary)}">${escO(itemsSummary)}</div></td>
       <td><span class="order-total">&#8377;${Number(o.total).toLocaleString('en-IN')}</span></td>
-      <td><span class="pay-badge ${o.payment?.method||'cod'}">${(o.payment?.method||'cod').toUpperCase()}</span></td>
+      <td><span class="pay-badge ${o.payment?.method||'cod'}">${(o.payment?.method||'cod').toUpperCase()}</span>${o.payment?.status==='paid'?'<div style="font-size:.68rem;color:#2ecc71;margin-top:3px">PAID</div>':(o.payment?.method==='upi'?'<div style="font-size:.68rem;color:#e67e22;margin-top:3px">CHECK GPay</div>':'')}${o.payment?.paymentId?`<div style="font-size:.68rem;color:#999;margin-top:2px;word-break:break-all">${String(o.payment.paymentId).replace(/[<>&"]/g,'')}</div>`:''}</td>
       <td>
         <select class="status-select ${o.status}" onchange="updateOrderStatus('${o._id}',this)">
           <option value="pending"   ${o.status==='pending'   ?'selected':''}>⏳ Pending</option>
