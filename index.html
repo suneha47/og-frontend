@@ -11,7 +11,7 @@
 <meta property="og:type" content="website"/>
 <meta property="og:image" content="https://ogaccessories.netlify.app/hamper-hero.jpg"/>
 <link rel="canonical" href="https://ogaccessories.netlify.app/"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"OG Accessories 47","url":"https://ogaccessories.netlify.app/","image":"https://ogaccessories.netlify.app/hamper-hero.jpg","telephone":"+91-81468-05002","address":{"@type":"PostalAddress","addressLocality":"Zira","addressRegion":"Punjab","addressCountry":"IN"},"sameAs":["https://www.instagram.com/og_accessories47"],"priceRange":"₹₹"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"OG Accessories 47","url":"https://ogaccessories.netlify.app/","image":"https://ogaccessories.netlify.app/hamper-hero.jpg","telephone":"+91-81468-05002","address":{"@type":"PostalAddress","streetAddress":"Mojdin Road, Opp. Aman Hospital","addressLocality":"Zira","addressRegion":"Punjab","addressCountry":"IN"},"sameAs":["https://www.instagram.com/og_accessories47"],"priceRange":"₹₹"}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⌚</text></svg>"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -1344,7 +1344,7 @@ header{background:#fff!important;border-bottom:1px solid var(--border)!important
     <div class="ci reveal"><div class="ci-icon"><i class="fas fa-phone" aria-hidden="true"></i></div><div><div class="ci-label">Call Us</div><div class="ci-val"><a href="tel:+918146805002" id="stripPhone">+91 81468-05002</a></div></div></div>
     <div class="ci reveal reveal-d1"><div class="ci-icon"><i class="fab fa-whatsapp" aria-hidden="true"></i></div><div><div class="ci-label">WhatsApp</div><div class="ci-val"><a href="https://wa.me/918146805002" target="_blank" rel="noopener" id="stripWa">+91 81468-05002</a></div></div></div>
     <div class="ci reveal reveal-d2"><div class="ci-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div><div><div class="ci-label">Email</div><div class="ci-val"><a href="mailto:bhullarsam162@gmail.com" id="stripEmail">bhullarsam162@gmail.com</a></div></div></div>
-    <div class="ci reveal reveal-d3"><div class="ci-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div><div><div class="ci-label">Store</div><div class="ci-val" id="stripAddress">Old Talwandi Road, Zira, Ferozepur</div></div></div>
+    <div class="ci reveal reveal-d3"><div class="ci-icon"><i class="fas fa-map-marker-alt" aria-hidden="true"></i></div><div><div class="ci-label">Store</div><div class="ci-val" id="stripAddress">Mojdin Road, Opp. Aman Hospital, Zira, Ferozepur, Punjab</div></div></div>
   </div>
 </div>
 
@@ -1647,7 +1647,7 @@ header{background:#fff!important;border-bottom:1px solid var(--border)!important
         <div class="co-success-icon"><i class="fas fa-check-circle"></i></div>
         <h3>Order Placed!</h3>
         <p id="coSuccessText">Thank you! We'll call or WhatsApp you to confirm delivery details.</p>
-        <p style="font-size:.78rem;color:#6b7280;margin-top:8px;background:#f9fafb;border-radius:8px;padding:10px 12px;border:1px solid #e5e7eb">📧 A confirmation email has been sent to your email address. If you don't see it, please check your <strong>spam/junk folder</strong> and mark it as <strong>Not Spam</strong>.</p>
+        <p id="coEmailNote" style="font-size:.78rem;color:#6b7280;margin-top:8px;background:#f9fafb;border-radius:8px;padding:10px 12px;border:1px solid #e5e7eb">📧 A confirmation email has been sent to your email address. If you don't see it, please check your <strong>spam/junk folder</strong> and mark it as <strong>Not Spam</strong>.</p>
         <button class="co-done-btn" onclick="closeCheckout();currentUser?openMyOrders():window.open('https://wa.me/918146805002','_blank')" style="margin-bottom:10px"><i class="fas fa-box"></i> &nbsp;Track My Order</button>
         <button onclick="closeCheckout()" style="background:none;border:none;color:var(--muted);font-size:.8rem;cursor:pointer;display:block;margin:0 auto;text-decoration:underline">Continue Shopping</button>
       </div>
@@ -3056,6 +3056,7 @@ async function placeOrder(paymentInfo){
   const st=document.getElementById('coSuccessText');
   if(st) st.innerHTML=(paymentInfo?.method==='upi'?'Thank you! We have your order and your UPI reference. We will check the payment and confirm on WhatsApp/call shortly.':'Thank you! Your payment is done and your order is placed. We will call or WhatsApp you to confirm delivery.')+(currentUser?' You can track it in <strong>My Orders</strong>.':'');
   const ub=document.getElementById('upiUtr'); if(ub) ub.value='';
+  const en=document.getElementById('coEmailNote'); if(en) en.style.display=email?'':'none';
 }
 
 /* ── CANCEL ORDER ── */
