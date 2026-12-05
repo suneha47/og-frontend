@@ -1780,8 +1780,13 @@ const DEFAULT_DESC={
 const BRANDS=[['Rolex',/rolex/i],['Gucci',/gucci/i],['Louis Vuitton',/louis|\blv\b|\bl\.? ?v\b/i],['Ray-Ban',/ray ?-?ban/i],['Prada',/prada/i],['Dior',/dior/i],['Burberry',/burberry/i],['Versace',/versace|varsache|varsace/i],['Tommy Hilfiger',/tommy|\bth\b/i],['Armani',/armani|\bea\b/i],['Coach',/coach/i],['Lacoste',/lacoste/i],['Calvin Klein',/calvin|\bck\b/i],['Hugo Boss',/hugo|boss/i],['Tissot',/tissot/i],['Tom Ford',/tom ford/i],['Cartier',/cartier|catier/i],['Maybach',/may ?bach/i],['Miu Miu',/miu ?miu/i],['Chanel',/chanel/i],["Levi's",/levi/i],['Woodland',/woodland/i]];
 function productBrands(p){return BRANDS.filter(b=>b[1].test(p.name)).map(b=>b[0]);}
 let _selBrands=new Set();
+const SPELL_FIX=[[/—+-*|-{2,}/g,' – '],[/\bhand ?begs?\b/gi,m=>/s$/i.test(m)?'Handbags':'Handbag'],[/\bbegs\b/gi,'Bags'],[/\bbeg\b/gi,'Bag'],[/\bcatier\b/gi,'Cartier'],[/\bmay ?bach\b/gi,'Maybach'],[/\bvarsache\b/gi,'Versace'],[/\bsprey\b/gi,'Spray'],[/\bsprit\b/gi,'Spirit'],[/\bclasis\b/gi,'Classic'],[/\bl ?v\b/gi,'LV'],[/\bloin\b/gi,'Lion'],[/\bgiorgio\b/gi,'Gio']];
+let _dupIndex={};
+function buildDupIndex(){const c={},seen={};_dupIndex={};allProducts.forEach(p=>{const k=fixSpell(p.name).toLowerCase();c[k]=(c[k]||0)+1;});allProducts.forEach(p=>{const k=fixSpell(p.name).toLowerCase();if(c[k]>1){seen[k]=(seen[k]||0)+1;_dupIndex[p._id]=seen[k];}});}
+function fixSpell(n){n=String(n||'');SPELL_FIX.forEach(([a,b])=>{n=n.replace(a,b);});return n.replace(/\s+/g,' ').replace(/\s*–\s*/g,' – ').trim();}
+function displayName(p){return niceName(p.name)+(_dupIndex[p._id]>1?' – Style '+_dupIndex[p._id]:'');}
 function niceName(n){
-  n=String(n||'').replace(/\s+/g,' ').trim();
+  n=fixSpell(n);
   const KEEP=/^(OG|LV|CK|TH|EA|UV|D&G|AM|L\.?|P\d|N\d)$/i;
   return n.split(' ').map(w=>{
     if(KEEP.test(w)) return w.toUpperCase();
@@ -2082,6 +2087,7 @@ async function loadProducts(){
     const res=await fetch(`${API}/api/products`);
     clearTimeout(slowTimer);
     allProducts=await res.json();
+    buildDupIndex();
     populateFilters();
     buildSidebarCats();
     buildBrandFilter();
@@ -2171,7 +2177,7 @@ function renderProducts(){
         <div class="product-quick"><button class="quick-btn">Quick View</button></div>
       </div>
       <div class="product-body">
-        <div class="product-name">${escHtml(niceName(p.name))}</div>
+        <div class="product-name">${escHtml(displayName(p))}</div>
         <div class="product-cat-lbl">${escHtml(CAT_LABEL[grp]||grp)}</div>
         <div class="product-price-row">
           <div class="product-price">&#8377;${Number(p.price).toLocaleString('en-IN')}</div>
@@ -2220,7 +2226,7 @@ function openModal(id){
   const relatedHtml=related.length?'<div class="related-section"><div class="related-title">You May Also Like</div><div class="related-grid">'+
     related.map(r=>'<div class="related-card" onclick="closeModal();setTimeout(()=>openModal(\''+r._id+'\'),50)">'+
       (r.image?'<img src="'+escHtml(r.image)+'" alt="'+escHtml(r.name)+'" loading="lazy"/>':`<div style="aspect-ratio:1;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--gold)">${catIcon(r.category)}</div>`)+
-      '<div class="related-card-body"><div class="related-card-name">'+escHtml(niceName(r.name))+'</div><div class="related-card-price">&#8377;'+Number(r.price).toLocaleString('en-IN')+'</div></div></div>').join('')+
+      '<div class="related-card-body"><div class="related-card-name">'+escHtml(displayName(r))+'</div><div class="related-card-price">&#8377;'+Number(r.price).toLocaleString('en-IN')+'</div></div></div>').join('')+
   '</div></div>':'';
 
   // Build gallery: combine main image + extra images, dedupe
@@ -2237,7 +2243,7 @@ function openModal(id){
     '</div>'+
     '<div class="modal-body">'+
       '<div class="modal-cat-lbl">'+escHtml(CAT_LABEL[catGroup(p.category)]||catGroup(p.category))+'</div>'+
-      '<div class="modal-name">'+escHtml(niceName(p.name))+'</div>'+
+      '<div class="modal-name">'+escHtml(displayName(p))+'</div>'+
       (revCnt?'<div class="modal-stars"><span style="color:var(--star);font-size:.82rem">'+stars+'</span><span style="font-size:.72rem;color:var(--muted2)">('+revCnt+' review'+(revCnt>1?'s':'')+')</span></div>':'')+
       '<div class="modal-price-row">'+
         '<div class="modal-price">&#8377;'+Number(p.price).toLocaleString('en-IN')+'</div>'+
@@ -2439,8 +2445,8 @@ function renderBestSellers(){
         ${p.image?`<img src="${escHtml(p.image)}" alt="${escHtml(p.name)}" loading="lazy" onerror="this.style.display='none'"/>`:`<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:2rem;opacity:.3">${catIcon(p.category)}</div>`}
       </div>
       <div class="bs-card-body">
-        <div class="bs-card-cat">${escHtml(p.category)}</div>
-        <div class="bs-card-name">${escHtml(p.name)}</div>
+        <div class="bs-card-cat">${escHtml(CAT_LABEL[catGroup(p.category)]||catGroup(p.category))}</div>
+        <div class="bs-card-name">${escHtml(displayName(p))}</div>
         <div class="bs-card-footer">
           <div class="bs-card-price">&#8377;${Number(p.price).toLocaleString('en-IN')}${hasMrp?`<span>&#8377;${Number(p.mrp).toLocaleString('en-IN')}</span>`:''}</div>
           <button class="bs-cart-btn" onclick="addToCart('${p._id}');event.stopPropagation()" ${p.stock===0?'disabled':''} title="Add to cart"><i class="fas fa-shopping-cart"></i></button>
