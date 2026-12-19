@@ -58,9 +58,10 @@ body.ch #cur-ring{width:40px;height:40px;opacity:.65}
 @media(max-width:768px){#cur-dot,#cur-ring{display:none}body{cursor:auto}}
 
 /* ── LOADER ── */
-#loader{position:fixed;inset:0;background:var(--surface);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem}
-#ldr-logo{font-family:'DM Sans',sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;letter-spacing:-.01em;background:var(--goldg);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0}
-#ldr-sub{font-size:0.7rem;letter-spacing:.55em;text-transform:uppercase;color:var(--muted);opacity:0}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem}
+#ldr-logo{height:96px;width:96px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);box-shadow:var(--shadow-md);background:var(--bg2)}
+#ldr-sub{font-size:0.7rem;letter-spacing:.55em;text-transform:uppercase;color:var(--muted)}
+#ldr-text{font-size:.85rem;font-weight:600;letter-spacing:.12em;color:var(--black)}
 #ldr-bar-w{position:absolute;bottom:2.5rem;width:160px;height:1px;background:var(--border)}
 #ldr-bar{height:100%;width:0;background:var(--gold)}
 
@@ -482,7 +483,7 @@ header{position:sticky;top:0;z-index:600;background:var(--surface);border-bottom
 /* ── FOOTER ── */
 footer{background:#1a1209;border-top:none}
 .ft-top{max-width:1320px;margin:0 auto;padding:52px 40px 36px;display:grid;grid-template-columns:1.6fr 1fr 1.2fr 1.4fr;gap:40px}
-.ft-brand-logo{height:64px;width:auto;object-fit:contain;display:block;margin-bottom:8px}
+.ft-brand-logo{height:72px;width:72px;object-fit:cover;border-radius:50%;border:1.5px solid var(--gold);background:#f5f0e8;display:block;margin-bottom:10px}
 .ft-brand-name{font-family:'Cormorant',serif;font-size:1.2rem;font-weight:600;color:#f5f0e8;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
 .ft-brand-tag{font-size:0.72rem;color:rgba(245,240,232,.35);letter-spacing:.18em;margin-bottom:14px}
 .ft-desc{color:rgba(255,255,255,.35);font-size:.78rem;line-height:1.8;max-width:220px}
@@ -603,7 +604,9 @@ footer{background:#1a1209;border-top:none}
 .cancel-order-btn:hover{background:#fef2f2;border-color:#dc2626}
 
 /* ── WA FLOAT ── */
-.wa-float{position:fixed;bottom:24px;right:24px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;text-decoration:none;z-index:999;box-shadow:0 4px 20px rgba(37,211,102,.4);animation:waPop 1s 2s cubic-bezier(.34,1.56,.64,1) both;transition:transform .2s}
+.wa-float{position:fixed;bottom:24px;right:24px;background:#25D366;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;text-decoration:none;z-index:650;box-shadow:0 4px 20px rgba(37,211,102,.4);animation:waPop 1s 2s cubic-bezier(.34,1.56,.64,1) both;transition:transform .2s}
+body.cart-open .wa-float,body.co-open .wa-float{display:none}
+@media(max-width:768px){.wa-float{width:50px;height:50px;font-size:1.35rem;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}.ft-bottom{padding-bottom:84px}}
 @keyframes waPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
 .wa-float:hover{transform:scale(1.1)}
 .wa-ring{position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(37,211,102,.25);animation:waRing 2s ease-out infinite}
@@ -812,6 +815,7 @@ header{background:#fff!important;border-bottom:1px solid var(--border)!important
 .modal-share{display:flex;gap:8px;margin-top:10px}
 .modal-share button,.modal-share a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:.78rem;padding:9px;border:1px solid var(--border);border-radius:8px;background:#fff;color:#333;cursor:pointer;text-decoration:none}
 .modal-new-note{font-size:.75rem;color:var(--muted2)}
+.cart-wa-btn:disabled{opacity:.45;cursor:not-allowed}
 .cart-wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:8px;padding:12px;border-radius:8px;background:#25d366;color:#fff;font-weight:700;font-size:.82rem;text-decoration:none;border:none;cursor:pointer}
 .co-guest-note{font-size:.78rem;color:#666;background:#f9f7f4;border:1px solid var(--border);border-radius:8px;padding:9px 12px;margin-bottom:14px}
 .co-guest-note a{color:var(--gold);font-weight:700}
@@ -860,7 +864,8 @@ header{background:#fff!important;border-bottom:1px solid var(--border)!important
 
 <!-- LOADER -->
 <div id="loader">
-  <img src="logo.jpg" id="ldr-logo" alt="OG Accessories 47" style="height:64px;width:auto;object-fit:contain;opacity:0"/>
+  <img src="logo.jpg" id="ldr-logo" alt="OG Accessories 47"/>
+  <div id="ldr-text">Loading...</div>
   <div id="ldr-sub">Zira &bull; Ferozepur &bull; Punjab</div>
   <div id="ldr-bar-w"><div id="ldr-bar"></div></div>
 </div>
@@ -937,6 +942,7 @@ header{background:#fff!important;border-bottom:1px solid var(--border)!important
       <a class="cat-nav-item" data-cat="Sunglasses" href="#products-sec" onclick="navFilter('Sunglasses',this)">Sunglasses</a>
       <a class="cat-nav-item" data-cat="Perfumes" href="#products-sec" onclick="navFilter('Perfumes',this)">Perfumes</a>
       <a class="cat-nav-item" data-cat="Caps" href="#products-sec" onclick="navFilter('Caps',this)">Caps</a>
+      <a class="cat-nav-item" data-cat="Bouquets" href="#products-sec" onclick="navFilter('Bouquets',this)">Bouquets</a>
       <div class="cat-nav-divider"></div>
       <a class="cat-nav-item" href="#best-sellers-sec" style="color:var(--gold)">New Arrivals</a>
     </div>
@@ -962,6 +968,7 @@ header{background:#fff!important;border-bottom:1px solid var(--border)!important
       <a href="#products-sec" onclick="closeMob(); navFilter('Perfumes',null)"><i class="fas fa-spray-can"></i> Perfumes</a>
       <a href="#products-sec" onclick="closeMob(); navFilter('Gift Hampers',null)"><i class="fas fa-gift"></i> Gift Hampers</a>
       <a href="#products-sec" onclick="closeMob(); navFilter('Caps',null)"><i class="fas fa-hat-cowboy"></i> Caps</a>
+      <a href="#products-sec" onclick="closeMob(); navFilter('Bouquets',null)"><i class="fas fa-leaf"></i> Bouquets</a>
       <a href="contact.html"><i class="fas fa-map-marker-alt"></i> Contact</a>
     </div>
     <div class="mob-footer">
@@ -988,7 +995,7 @@ header{background:#fff!important;border-bottom:1px solid var(--border)!important
 <!-- SPLIT HERO -->
 <section class="hero-split" id="home">
   <div class="hero-left">
-    <div class="hero-eyebrow">Customized Gift Hampers</div>
+    <div class="hero-eyebrow">Customised Gift Hampers</div>
     <h1 class="hero-h">Thoughtful Gifts<br>for <span class="gold-text">Every Occasion</span></h1>
     <p class="hero-occasions">Birthdays | Anniversaries | Surprises | Rakhi<br>Couple Hampers | &amp; More</p>
     <a href="#products-sec" onclick="navFilter('Gift Hampers',null)" class="btn-gold">SHOP HAMPERS &rarr;</a>
@@ -1022,7 +1029,7 @@ header{background:#fff!important;border-bottom:1px solid var(--border)!important
         <svg viewBox="0 0 24 24"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402C1 3.518 3.493 1 6.627 1c1.837 0 3.461.95 4.37 2.545C11.912 1.95 13.537 1 15.373 1 18.507 1 21 3.518 21 7.191c0 4.105-5.37 8.863-11 14.402z"/></svg>
       </div>
       <div class="benefit-text-wrap">
-        <div class="benefit-title">Beautifully<br>Customized</div>
+        <div class="benefit-title">Beautifully<br>Customised</div>
       </div>
     </div>
     <div class="benefit-item reveal reveal-d2">
@@ -1352,7 +1359,7 @@ header{background:#fff!important;border-bottom:1px solid var(--border)!important
 <footer>
   <div class="ft-top">
     <div class="reveal">
-      <img src="logo.jpg" alt="OG Accessories 47" class="ft-brand-logo" style="filter:brightness(0) invert(1);opacity:.9">
+      <img src="logo.jpg" alt="OG Accessories 47" class="ft-brand-logo">
       <div class="ft-brand-name">OG Accessories 47</div>
       <div class="ft-brand-tag">Style &bull; Luxury &bull; You</div>
     </div>
@@ -1443,7 +1450,6 @@ header{background:#fff!important;border-bottom:1px solid var(--border)!important
       <!-- FORGOT PASSWORD PANEL -->
       <div class="auth-panel" id="authPanelForgot">
         <div style="text-align:center;margin-bottom:16px">
-          <div style="font-size:2rem">🔐</div>
           <div style="font-weight:700;font-size:1rem;color:var(--text);margin-top:6px">Forgot your password?</div>
           <div style="font-size:.78rem;color:var(--muted);margin-top:4px">Enter your email and we'll send you a reset link.</div>
         </div>
@@ -1534,7 +1540,7 @@ header{background:#fff!important;border-bottom:1px solid var(--border)!important
       <button class="cart-checkout-btn" id="cartCheckoutBtn" onclick="openCheckout()" disabled>
         Proceed to Checkout &nbsp;<i class="fas fa-arrow-right"></i>
       </button>
-      <button class="cart-wa-btn" onclick="orderCartOnWhatsApp()"><i class="fab fa-whatsapp"></i> Order this cart on WhatsApp</button>
+      <button class="cart-wa-btn" id="cartWaBtn" onclick="orderCartOnWhatsApp()" disabled><i class="fab fa-whatsapp"></i> Order this cart on WhatsApp</button>
     </div>
   </div>
 </div>
@@ -1577,13 +1583,19 @@ header{background:#fff!important;border-bottom:1px solid var(--border)!important
         </div>
         <div class="co-row">
           <div class="co-field">
-            <label class="co-label" for="coCity">City / Town</label>
+            <label class="co-label" for="coCity">City / Town <span class="req">*</span></label>
             <input class="co-input" id="coCity" type="text" placeholder="Zira" autocomplete="address-level2"/>
+            <div class="co-err" id="coCityErr"></div>
           </div>
           <div class="co-field">
-            <label class="co-label" for="coPin">PIN / ZIP Code</label>
+            <label class="co-label" for="coPin">PIN / ZIP Code <span class="req">*</span></label>
             <input class="co-input" id="coPin" type="text" inputmode="numeric" placeholder="142047" maxlength="10" autocomplete="postal-code"/>
+            <div class="co-err" id="coPinErr"></div>
           </div>
+        </div>
+        <div class="co-summary" style="margin:14px 0 0">
+          <div class="co-summary-ttl">Order Summary</div>
+          <div id="coSummaryItems1"></div>
         </div>
       </div>
       <div class="checkout-foot">
@@ -1754,8 +1766,7 @@ document.querySelectorAll('a,button,.cat-tile,.cat-nav-item,.product-card,.feat-
 const ldrBar=document.getElementById('ldr-bar'),loader=document.getElementById('loader');
 let prog=0;
 const pi=setInterval(()=>{prog=Math.min(prog+Math.random()*15,95);ldrBar.style.width=prog+'%'},80);
-gsap.from('#ldr-logo',{opacity:0,y:16,duration:.7,delay:.2,ease:'power2.out'});
-gsap.from('#ldr-sub',{opacity:0,y:8,duration:.5,delay:.5,ease:'power2.out'});
+gsap.from('#ldr-logo',{opacity:0,y:16,duration:.7,delay:.2,ease:'power2.out',immediateRender:false});
 setTimeout(()=>{
   clearInterval(pi);ldrBar.style.width='100%';
   setTimeout(()=>gsap.to(loader,{opacity:0,duration:.5,onComplete:()=>{loader.style.display='none';initHero()}}),300);
@@ -1895,6 +1906,7 @@ function catTileIcon(cat){
 }
 
 function buildCatNav(cats){
+  if(!cats.some(c=>(typeof c==='object'?c.name:c)==='Bouquets')) cats=[...cats,{name:'Bouquets',image:''}];
   document.querySelector('.cat-nav-inner').innerHTML=
     `<a class="cat-nav-item active" data-cat="all" href="#products-sec" onclick="navFilter('all',this)">All Products</a><div class="cat-nav-divider"></div>`+
     cats.map(c=>{const n=typeof c==='object'?c.name:c;return`<a class="cat-nav-item" data-cat="${escHtml(n)}" href="#products-sec" onclick="navFilter('${escHtml(n)}',this)">${escHtml(n)}</a>`}).join('')+
@@ -2817,6 +2829,8 @@ function renderCartItems(){
     el.innerHTML='<div class="cart-empty"><i class="fas fa-shopping-bag"></i><p>Your cart is empty.<br>Browse our collection and add products!</p></div>';
     if(totalEl) totalEl.textContent='₹0';
     if(btn) btn.disabled=true;
+    const wb0=document.getElementById('cartWaBtn'); if(wb0) wb0.disabled=true;
+    updateCartBadge();
     return;
   }
   el.innerHTML = cart.map(item=>`
@@ -2827,7 +2841,7 @@ function renderCartItems(){
       <div class="cart-item-info">
         <div class="cart-item-cat">${escHtml(item.category)}</div>
         <div class="cart-item-name" title="${escHtml(item.name)}">${escHtml(item.name)}</div>
-        <div class="cart-item-price">&#8377;${item.price.toLocaleString('en-IN')}</div>
+        <div class="cart-item-price">&#8377;${(item.price*item.qty).toLocaleString('en-IN')}${item.qty>1?` <small style="font-weight:400;font-size:.72rem;color:var(--muted)">(&#8377;${item.price.toLocaleString('en-IN')} &times; ${item.qty})</small>`:''}</div>
         <div class="cart-item-actions">
           <div class="cart-qty-wrap">
             <button class="cart-qty-btn" onclick="updateCartQty('${item._id}',-1)" aria-label="Decrease">&#8722;</button>
@@ -2840,6 +2854,7 @@ function renderCartItems(){
     </div>`).join('');
   if(totalEl) totalEl.textContent='₹'+cartTotal().toLocaleString('en-IN');
   if(btn) btn.disabled=false;
+  const wb=document.getElementById('cartWaBtn'); if(wb) wb.disabled=false;
   updateCartBadge();
 }
 
@@ -2875,6 +2890,7 @@ let _appliedCoupon = null; // { code, discount, newTotal }
 function renderCoSummary(){
   const el = document.getElementById('coSummaryItems');
   if(!el) return;
+  const el1 = document.getElementById('coSummaryItems1');
   const subtotal = cartTotal();
   const discount = _appliedCoupon ? _appliedCoupon.discount : 0;
   const shipping = SHIPPING[_shippingZone] || 0;
@@ -2890,6 +2906,7 @@ function renderCoSummary(){
       <span>Total Payable</span>
       <span style="color:var(--gold)">&#8377;${total.toLocaleString('en-IN')}</span>
     </div>`;
+  if(el1) el1.innerHTML = el.innerHTML;
 }
 
 async function applyCoupon(){
@@ -2920,6 +2937,12 @@ function coValidate(){
   if(ph.value.trim() && !/^[0-9+\-\s]{8,15}$/.test(ph.value.trim())){
     ph.style.borderColor='var(--red)'; if(phErr){phErr.textContent='Enter a valid phone number';phErr.style.display='block';} ok=false;
   }
+  const setErr=(id,msg)=>{const el=document.getElementById(id),er=document.getElementById(id+'Err');el.style.borderColor=msg?'var(--red)':'';if(er){er.textContent=msg||'';er.style.display=msg?'block':'none';}if(msg)ok=false;};
+  const city=document.getElementById('coCity').value.trim();
+  setErr('coCity', !city?'City / town is required':(!/^[A-Za-z\u0900-\u0A7F][A-Za-z\u0900-\u0A7F .'\-]{1,49}$/.test(city)?'Enter a valid city name':''));
+  const pin=document.getElementById('coPin').value.trim();
+  const pinOk=/^[1-9][0-9]{5}$/.test(pin) || (!/^[0-9]{6,}$/.test(pin) && /^[A-Za-z0-9][A-Za-z0-9 \-]{2,9}$/.test(pin));
+  setErr('coPin', !pin?'PIN code is required':(!pinOk?'Enter a valid 6-digit PIN code':''));
   return ok;
 }
 
@@ -2982,6 +3005,15 @@ async function submitPayment(){
 }
 
 function coBack(){ showCoStep(1); }
+
+/* hide floating WhatsApp button while cart drawer / checkout is open */
+(function(){
+  [['cartOverlay','cart-open'],['checkoutOverlay','co-open']].forEach(([id,cls])=>{
+    const el=document.getElementById(id); if(!el) return;
+    const sync=()=>document.body.classList.toggle(cls,el.classList.contains('open'));
+    new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['class']}); sync();
+  });
+})();
 
 document.addEventListener('DOMContentLoaded', ()=>{
   renderHeaderUser();
